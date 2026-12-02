@@ -7,7 +7,7 @@ create table jobs.job_postings (
     company varchar(100),
     location varchar(100),
     created_at timestamp default current_timestamp
-)
+);
 -- fs in description
 
 
@@ -16,7 +16,7 @@ create table jobs.skill_requirements (
     job_posting_id int references jobs.job_postings(id),
     skill_key serial references skills.skill_keys(id),
     proficiency_level varchar(50)
-)
+);
 
 create table jobs.applications (
     id serial primary key,
@@ -25,4 +25,4 @@ create table jobs.applications (
     application_date timestamp default current_timestamp,
     matching_score float, -- present matching
     status varchar(20) default 'pending'
-)
+);
